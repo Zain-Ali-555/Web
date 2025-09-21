@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Mood</title>
+</head>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+<style>
+    body{
+padding: 1rem;
+    }
+
+    .audioBlock {
+        user-select: none;
+        border: 2px solid black;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-radius: 20px;
+        margin: 1rem auto;
+        width: 20rem;
+        background-color: rgb(251, 247, 247);
+    }
+
+    .audioBlock h5 {
+        font-family: sans-serif;
+        font-size: larger;
+    }
+
+    i {
+        background-color: black;
+        color: white;
+        border-radius: 10px;
+        padding: .5rem;
+        border: none;
+        cursor: pointer;
+    }
+
+    i:hover {
+        background-color: #323232;
+    }
+</style>
+
+<body>
+    <i onclick="window.location.href='index.html'" class="ri-arrow-left-fill"></i>
+    <div class="audioBlock">
+        <h5></h5>
+        <audio autoplay src=""></audio>
+        <div class="buttons">
+            <i class="ri-skip-back-mini-fill"></i>
+            <i class="ri-pause-mini-line"></i>
+            <i style="background-color: red;" class="ri-play-mini-fill"></i>
+            <i class="ri-skip-right-fill"></i>
+        </div>
+    </div>
+
+    <script>
+        let songArr = ["/Mood Based Player/MP3/AFSANAY.mp3",
+            "/Mood Based Player/MP3/Downers At Dusk.mp3",
+            "/Mood Based Player/MP3/Jhol.mp3",
+            "/Mood Based Player/MP3/Kehendi Si.mp3",
+            "/Mood Based Player/MP3/My Lady.mp3",
+            "/Mood Based Player/MP3/Pal Pal.mp3",
+            "/Mood Based Player/MP3/Way Down We Go.mp3"];
+        let randomSong = Math.floor(Math.random() * songArr.length);
+
+        let audioTag = document.querySelector("audio");
+        audioTag.src = songArr[randomSong];
+        let playingSong = songArr[randomSong];
+
+        let h5 = document.querySelector("h5");
+        let originalName = playingSong.replace("/Mood Based Player/MP3/", "");
+        h5.textContent = originalName.replace(".mp3", "");
+
+
+        // Play Logic
+
+        let playBtn = document.querySelector(".ri-play-mini-fill");
+        let pauseBtn = document.querySelector(".ri-pause-mini-line");
+        let nextBtn = document.querySelector(".ri-skip-right-fill");
+        let prevBtn = document.querySelector(".ri-skip-back-mini-fill");
+        playBtn.addEventListener("click", () => {
+            audioTag.play()
+            playBtn.style.backgroundColor = 'red';
+            pauseBtn.style.backgroundColor = 'black';
+        })
+        pauseBtn.addEventListener("click", () => {
+            audioTag.pause()
+            pauseBtn.style.backgroundColor = 'red';
+            playBtn.style.backgroundColor = 'black';
+        })
+
+        //Next Song Logic
+        nextBtn.addEventListener("click", () => {
+            if (randomSong <= 5) {
+                audioTag.src = songArr[++randomSong];
+                let nextSong = songArr[randomSong]
+
+                let nextName= nextSong.replace("/Mood Based Player/MP3/", "");
+                h5.textContent = nextName.replace(".mp3", "");
+                return;
+            }
+        })
+
+        
+        //Next Song Logic
+        prevBtn.addEventListener("click", () => {
+            if (randomSong > 0) {
+                audioTag.src = songArr[--randomSong];
+                let prevSong = songArr[randomSong]
+                let prevName = prevSong.replace("/Mood Based Player/MP3/", "");
+                h5.textContent = prevName.replace(".mp3", "");
+                return;
+            }
+        })
+
+    </script>
+</body>
+
+</html>
